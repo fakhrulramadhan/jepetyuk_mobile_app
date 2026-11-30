@@ -1,0 +1,401 @@
+import 'package:flutter/material.dart';
+
+enum TemplateStyle { classic, pastel, retro, scrapbook, neon, heritage }
+
+enum PhotoLayout { vertical, horizontal, collage, receipt, grid }
+
+enum TemplatePattern {
+  none,
+  floral,
+  batikKawung,
+  batikParang,
+  megaMendung,
+  wayang,
+  tenun,
+  polkadot,
+  terrazzo,
+  tropical,
+}
+
+enum FrameShape { rounded, sharp, polaroid, arch }
+
+/// Grouping used by the gallery filter chips.
+enum TemplateCollection {
+  modern('Modern'),
+  floral('Floral'),
+  batik('Batik'),
+  playful('Fun');
+
+  const TemplateCollection(this.label);
+
+  final String label;
+}
+
+/// A photobooth strip design: colors, motif, frame shape and copy.
+class PhotoTemplate {
+  const PhotoTemplate({
+    required this.id,
+    required this.name,
+    required this.category,
+    required this.collection,
+    required this.style,
+    required this.background,
+    required this.frame,
+    required this.accent,
+    required this.spacing,
+    required this.padding,
+    this.backgroundEnd,
+    this.accentSoft,
+    this.layout = PhotoLayout.vertical,
+    this.pattern = TemplatePattern.none,
+    this.frameShape = FrameShape.rounded,
+    this.header,
+    this.tagline,
+    this.footerNote,
+    this.badge,
+    this.showDateStamp = true,
+  });
+
+  final String id;
+  final String name;
+  final String category;
+  final TemplateCollection collection;
+  final TemplateStyle style;
+  final Color background;
+  final Color? backgroundEnd;
+  final Color frame;
+  final Color accent;
+  final Color? accentSoft;
+  final int spacing;
+  final int padding;
+  final PhotoLayout layout;
+  final TemplatePattern pattern;
+  final FrameShape frameShape;
+  final String? header;
+  final String? tagline;
+  final String? footerNote;
+  final String? badge;
+  final bool showDateStamp;
+
+  bool get hasGradient => backgroundEnd != null;
+
+  Color get softAccent => accentSoft ?? accent.withValues(alpha: 0.16);
+
+  LinearGradient get gradient => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [background, backgroundEnd ?? background],
+  );
+
+  static List<PhotoTemplate> byCollection(TemplateCollection? collection) {
+    if (collection == null) return all;
+    return all.where((item) => item.collection == collection).toList();
+  }
+
+  // Modern strips, floral, batik/heritage and playful Indonesian photobooth
+  // designs. Add new looks as data here instead of duplicating widgets.
+  static const all = [
+    PhotoTemplate(
+      id: 'jakarta-neon',
+      name: 'Jakarta Neon',
+      category: 'Dark modern strip',
+      collection: TemplateCollection.modern,
+      style: TemplateStyle.neon,
+      background: Color(0xFF10101C),
+      backgroundEnd: Color(0xFF241040),
+      frame: Color(0xFFF6F3FF),
+      accent: Color(0xFF6EF3D6),
+      accentSoft: Color(0xFFFF5FA2),
+      spacing: 10,
+      padding: 28,
+      layout: PhotoLayout.vertical,
+      header: 'JAKARTA NEON',
+      tagline: 'malam minggu di kota',
+      footerNote: 'SCBD • 21:40',
+      badge: 'HITS',
+    ),
+    PhotoTemplate(
+      id: 'mono-studio',
+      name: 'Mono Studio',
+      category: 'Minimal monochrome',
+      collection: TemplateCollection.modern,
+      style: TemplateStyle.classic,
+      background: Color(0xFF1C1C1E),
+      backgroundEnd: Color(0xFF2C2C31),
+      frame: Color(0xFFF7F7F8),
+      accent: Color(0xFFEDEDED),
+      spacing: 10,
+      padding: 28,
+      layout: PhotoLayout.vertical,
+      header: 'STUDIO FOTO',
+      tagline: 'hitam putih klasik',
+      footerNote: 'NO. 04 / 2026',
+    ),
+    PhotoTemplate(
+      id: 'bandung-pastel',
+      name: 'Bandung Pastel',
+      category: 'Gradient pastel strip',
+      collection: TemplateCollection.modern,
+      style: TemplateStyle.pastel,
+      background: Color(0xFFFFE9F3),
+      backgroundEnd: Color(0xFFE4EEFF),
+      frame: Color(0xFFFFFFFF),
+      accent: Color(0xFFC2557F),
+      accentSoft: Color(0xFF7C8FE0),
+      spacing: 10,
+      padding: 28,
+      layout: PhotoLayout.vertical,
+      header: 'BANDUNG PASTEL',
+      tagline: 'ngopi sore di dago',
+      footerNote: 'SORE YANG MANIS',
+      badge: 'BARU',
+    ),
+    PhotoTemplate(
+      id: 'bali-sunset',
+      name: 'Bali Sunset',
+      category: 'Warm sunset strip',
+      collection: TemplateCollection.modern,
+      style: TemplateStyle.retro,
+      background: Color(0xFFFFD9C7),
+      backgroundEnd: Color(0xFFFFB0A0),
+      frame: Color(0xFFFFFBF7),
+      accent: Color(0xFFB23A48),
+      accentSoft: Color(0xFFE98A5C),
+      spacing: 10,
+      padding: 28,
+      layout: PhotoLayout.vertical,
+      header: 'BALI SUNSET',
+      tagline: 'senja di pantai kuta',
+      footerNote: 'GOLDEN HOUR',
+    ),
+    PhotoTemplate(
+      id: 'laut-biru',
+      name: 'Laut Biru',
+      category: 'Cool blue strip',
+      collection: TemplateCollection.modern,
+      style: TemplateStyle.classic,
+      background: Color(0xFFD6E6F8),
+      backgroundEnd: Color(0xFFB9E0F2),
+      frame: Color(0xFFFFFFFF),
+      accent: Color(0xFF1E4E8C),
+      accentSoft: Color(0xFF3E8FB0),
+      spacing: 10,
+      padding: 28,
+      layout: PhotoLayout.vertical,
+      header: 'LAUT BIRU',
+      tagline: 'angin laut & tawa',
+      footerNote: 'BLUE HOUR',
+    ),
+    PhotoTemplate(
+      id: 'struk-kopi',
+      name: 'Struk Kopi',
+      category: 'Receipt strip',
+      collection: TemplateCollection.modern,
+      style: TemplateStyle.classic,
+      background: Color(0xFFF4F1EA),
+      frame: Color(0xFFFFFFFF),
+      accent: Color(0xFF3F3A34),
+      accentSoft: Color(0xFF9A8F80),
+      spacing: 10,
+      padding: 28,
+      layout: PhotoLayout.receipt,
+      frameShape: FrameShape.sharp,
+      header: 'STRUK KOPI',
+      tagline: 'kopi, kamu, dan cerita',
+      footerNote: 'TERIMA KASIH',
+    ),
+    PhotoTemplate(
+      id: 'blossom-cream',
+      name: 'Blossom Cream',
+      category: 'Floral motif',
+      collection: TemplateCollection.floral,
+      style: TemplateStyle.pastel,
+      background: Color(0xFFFFF4E9),
+      backgroundEnd: Color(0xFFFFE7DA),
+      frame: Color(0xFFFFFDFA),
+      accent: Color(0xFFC2607A),
+      accentSoft: Color(0xFFE7A6B4),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.floral,
+      header: 'BLOOM & SMILE',
+      tagline: 'bunga & senyum manis',
+      footerNote: 'WITH LOVE',
+    ),
+    PhotoTemplate(
+      id: 'rose-garden',
+      name: 'Rosé Garden',
+      category: 'Floral motif',
+      collection: TemplateCollection.floral,
+      style: TemplateStyle.pastel,
+      background: Color(0xFFFBE7EC),
+      backgroundEnd: Color(0xFFF6D3DE),
+      frame: Color(0xFFFFFFFF),
+      accent: Color(0xFF9C3D5C),
+      accentSoft: Color(0xFFD98BA4),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.floral,
+      header: 'ROSE GARDEN',
+      tagline: 'taman mawar sore ini',
+      footerNote: 'BLOOMING DAY',
+    ),
+    PhotoTemplate(
+      id: 'tropical-bloom',
+      name: 'Tropical Bloom',
+      category: 'Floral motif',
+      collection: TemplateCollection.floral,
+      style: TemplateStyle.scrapbook,
+      background: Color(0xFFE7F3E4),
+      backgroundEnd: Color(0xFFD3EBD3),
+      frame: Color(0xFFFCFEFB),
+      accent: Color(0xFF3C6B4A),
+      accentSoft: Color(0xFF7FAE6E),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.tropical,
+      header: 'TROPICAL BLOOM',
+      tagline: 'liburan tropis kita',
+      footerNote: 'ISLAND VIBES',
+    ),
+    PhotoTemplate(
+      id: 'batik-kawung',
+      name: 'Batik Kawung',
+      category: 'Batik motif',
+      collection: TemplateCollection.batik,
+      style: TemplateStyle.heritage,
+      background: Color(0xFFF3E7D3),
+      backgroundEnd: Color(0xFFEAD9BE),
+      frame: Color(0xFFFFFBF3),
+      accent: Color(0xFF7B4A22),
+      accentSoft: Color(0xFFB98A54),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.batikKawung,
+      header: 'BATIK KAWUNG',
+      tagline: 'warisan jawa klasik',
+      footerNote: 'YOGYAKARTA',
+    ),
+    PhotoTemplate(
+      id: 'batik-parang',
+      name: 'Batik Parang',
+      category: 'Batik motif',
+      collection: TemplateCollection.batik,
+      style: TemplateStyle.heritage,
+      background: Color(0xFFE3E8F5),
+      backgroundEnd: Color(0xFFD2DBEF),
+      frame: Color(0xFFFFFFFF),
+      accent: Color(0xFF243B6B),
+      accentSoft: Color(0xFF5C74A8),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.batikParang,
+      header: 'BATIK PARANG',
+      tagline: 'gagah & berwibawa',
+      footerNote: 'SOLO',
+    ),
+    PhotoTemplate(
+      id: 'mega-mendung',
+      name: 'Mega Mendung',
+      category: 'Batik motif',
+      collection: TemplateCollection.batik,
+      style: TemplateStyle.heritage,
+      background: Color(0xFFDCE9F2),
+      backgroundEnd: Color(0xFFC6DCEC),
+      frame: Color(0xFFFBFDFF),
+      accent: Color(0xFF1F4F73),
+      accentSoft: Color(0xFF5E93B8),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.megaMendung,
+      header: 'MEGA MENDUNG',
+      tagline: 'awan khas cirebon',
+      footerNote: 'CIREBON',
+    ),
+    PhotoTemplate(
+      id: 'wayang-klasik',
+      name: 'Wayang Klasik',
+      category: 'Heritage motif',
+      collection: TemplateCollection.batik,
+      style: TemplateStyle.heritage,
+      background: Color(0xFFF6E7C8),
+      backgroundEnd: Color(0xFFE9D2A6),
+      frame: Color(0xFFFFFCF4),
+      accent: Color(0xFF6B3E1E),
+      accentSoft: Color(0xFFC08A3E),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.wayang,
+      header: 'WAYANG KLASIK',
+      tagline: 'cerita dari tanah jawa',
+      footerNote: 'PUSAKA',
+    ),
+    PhotoTemplate(
+      id: 'tenun-nusantara',
+      name: 'Tenun Nusantara',
+      category: 'Heritage motif',
+      collection: TemplateCollection.batik,
+      style: TemplateStyle.heritage,
+      background: Color(0xFFF3E3D0),
+      backgroundEnd: Color(0xFFE7CDB2),
+      frame: Color(0xFFFFFBF5),
+      accent: Color(0xFF8C3B2E),
+      accentSoft: Color(0xFFC97A4E),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.tenun,
+      header: 'TENUN NUSANTARA',
+      tagline: 'benang & doa',
+      footerNote: 'FLORES',
+    ),
+    PhotoTemplate(
+      id: 'kafe-kita',
+      name: 'Kafe Kita',
+      category: 'Playful scrapbook',
+      collection: TemplateCollection.playful,
+      style: TemplateStyle.scrapbook,
+      background: Color(0xFFFFF3E0),
+      backgroundEnd: Color(0xFFFFE3C4),
+      frame: Color(0xFFFFFFFF),
+      accent: Color(0xFFC25E3A),
+      accentSoft: Color(0xFFE9A15C),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.polkadot,
+      frameShape: FrameShape.polaroid,
+      header: 'KAFE KITA',
+      tagline: 'nongkrong sampai tutup',
+      footerNote: 'KOPI DULU',
+      badge: 'FAVORIT',
+    ),
+    PhotoTemplate(
+      id: 'pasar-senja',
+      name: 'Pasar Senja',
+      category: 'Playful scrapbook',
+      collection: TemplateCollection.playful,
+      style: TemplateStyle.scrapbook,
+      background: Color(0xFFFDEBD3),
+      backgroundEnd: Color(0xFFF8D9B8),
+      frame: Color(0xFFFFFDF8),
+      accent: Color(0xFFA34A2A),
+      accentSoft: Color(0xFFD98A4E),
+      spacing: 12,
+      padding: 30,
+      layout: PhotoLayout.vertical,
+      pattern: TemplatePattern.terrazzo,
+      frameShape: FrameShape.arch,
+      header: 'PASAR SENJA',
+      tagline: 'jajan sore keliling kota',
+      footerNote: 'SENJA',
+    ),
+  ];
+}
