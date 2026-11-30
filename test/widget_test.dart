@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 
 import 'package:jepretyuk_mobile_app/features/camera/camera_gateway.dart';
+import 'package:jepretyuk_mobile_app/core/theme/app_theme.dart';
 import 'package:jepretyuk_mobile_app/features/editor/composition_service.dart';
 import 'package:jepretyuk_mobile_app/features/editor/editor_screen.dart';
 import 'package:jepretyuk_mobile_app/features/editor/final_preview_screen.dart';
@@ -23,6 +24,21 @@ void main() {
     expect(find.text('Mulai Jepret'), findsOneWidget);
     expect(find.text('Beranda'), findsOneWidget);
     expect(find.text('Template'), findsNWidgets(2));
+  });
+
+  testWidgets('beranda muat di layar ponsel ringkas tanpa overflow', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const JepretYukApp());
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Senyum dulu, yuk!'), findsOneWidget);
   });
 
   testWidgets('navigasi membuka galeri template browse-only', (tester) async {
@@ -149,6 +165,52 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(exportService.shareCalls, 1);
+  });
+
+  testWidgets('filter koleksi menyaring template di galeri', (tester) async {
+    await tester.pumpWidget(const JepretYukApp());
+    await tester.tap(find.text('Template').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jakarta Neon'), findsOneWidget);
+    expect(find.text('Batik Kawung'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Batik'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Batik Kawung'), findsOneWidget);
+    expect(find.text('Jakarta Neon'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Semua'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jakarta Neon'), findsOneWidget);
+  });
+
+  testWidgets('editor muat di layar ponsel ringkas tanpa overflow', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: JepretYukTheme.light,
+        home: EditorScreen(
+          photoPaths: const ['photo.png'],
+          initialTemplate: PhotoTemplate.all.first,
+          compositionService: const _FakeCompositionService(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Hasil fotomu'), findsOneWidget);
+    expect(find.text('Lihat hasil akhir'), findsOneWidget);
   });
 
   test('template data memiliki kategori dan pilihan gaya unik', () {

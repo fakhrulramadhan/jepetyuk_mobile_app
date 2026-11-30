@@ -41,7 +41,6 @@ JepretYuk is a mobile photo-booth app for casual users. Users capture 1–4 phot
 
 ### Later
 
-- At least four additional templates beyond the four prototype styles.
 - Crop controls, filters, text, stickers, favorites, history, and template packs.
 - Optional print integrations or AI effects after MVP validation.
 

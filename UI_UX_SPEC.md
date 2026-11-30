@@ -17,18 +17,29 @@ Version: 1.0 | Status: implementation baseline | Units: logical pixels (dp)
 
 | Token | Hex | Usage |
 |---|---|---|
-| `canvas` | `#FFF8F2` | Main screen background |
+| `canvas` | `#FFF7EF` | Main screen background |
+| `canvasDeep` | `#FDEBDA` | Section tint |
 | `surface` | `#FFFFFF` | Cards, sheets, inputs |
-| `ink` | `#262323` | Main text and icons |
-| `muted` | `#817873` | Secondary text |
+| `surfaceTint` | `#FFF3E8` | Note and info panels |
+| `ink` | `#241F1C` | Main text and icons |
+| `inkSoft` | `#4A403A` | Body copy |
+| `muted` | `#8A7C72` | Secondary text |
 | `primary` | `#FF6B4A` | Main CTA, selected states |
 | `primaryPressed` | `#E95839` | Pressed CTA state |
-| `lavender` | `#9A70E8` | Secondary accent |
+| `primarySoft` | `#FFE1D6` | Selected chips, nav indicator |
+| `marigold` | `#F5A524` | Secondary accent, ratings |
+| `jade` | `#1F8A70` | Success-adjacent accent |
+| `lavender` | `#9A70E8` | Decorative accent |
 | `peach` | `#FFD6B0` | Decorative surfaces |
-| `border` | `#EDE3DC` | Borders and dividers |
+| `batik` | `#7B4A22` | Heritage/batik accent |
+| `border` | `#F0E2D6` | Borders and dividers |
+| `borderStrong` | `#E3D0C0` | Disabled fills, outlines |
 | `success` | `#27845A` | Successful save feedback |
 | `error` | `#BE3F3F` | Errors and destructive feedback |
-| `cameraBg` | `#191716` | Camera experience background |
+| `cameraBg` | `#17130F` | Camera experience background |
+
+Three shared gradients exist as tokens: `heroGradient` (peach/coral hero),
+`sunsetGradient` (coral→marigold brand mark) and `batikGradient` (brown heritage).
 
 Use color semantically. Do not introduce one-off colors without adding a token. Maintain readable contrast, especially for small text on pastel backgrounds.
 
@@ -53,10 +64,10 @@ System sans-serif (`Roboto` fallback on Android; system fallback on iOS). The ap
 ### Shape and elevation
 
 - Small control radius: 12 dp.
-- Cards: 18 dp.
-- Hero/large panels: 24–28 dp.
+- Cards: 20 dp.
+- Hero/large panels: 28 dp.
 - Pill CTA: 999 dp radius.
-- Prefer borders and soft surfaces over heavy shadows. Use elevation only to communicate hierarchy.
+- Prefer borders and soft surfaces over heavy shadows. Use elevation only to communicate hierarchy. Shared shadows live in `JepretYukShadows` (`soft`, `lifted`).
 
 ## 3. Global components
 
@@ -89,18 +100,20 @@ System sans-serif (`Roboto` fallback on Android; system fallback on iOS). The ap
 **Purpose:** introduce the app and start a photo session.
 
 - Safe area; scrollable vertical content.
-- Horizontal page padding: 24 dp; vertical section gap: 24–30 dp.
-- Brand mark: 44×44 dp, radius 15 dp; wordmark 23 dp bold; descriptor 12 dp.
-- Hero panel: padding 24 dp, radius 28 dp, warm peach gradient.
-- Eyebrow label: 10–11 dp uppercase, letter spacing around 1 dp.
-- Hero headline: 32 dp, 800 weight, max 2 lines.
-- Decorative photo strip: approximately 138 dp wide; not interactive.
-- Main CTA: full width, 54 dp high.
-- Quick actions: two equal-width cards, 18 dp radius, 16 dp padding.
+- Horizontal page padding: 24 dp; vertical section gap: 24–32 dp.
+- Brand mark: 50×50 dp, radius 17 dp, sunset gradient; wordmark 23 dp bold; descriptor 12 dp. A `Gratis` pill sits at the trailing edge.
+- Hero panel: padding 24 dp, radius 28 dp, `heroGradient`, with soft decorative blobs behind the content.
+- Eyebrow label: 10–11 dp uppercase, letter spacing around 1 dp, white translucent pill.
+- Hero headline: 34 dp, 800 weight, max 2 lines.
+- Decorative photo strip: three overlapping strips fanned out (116 dp wide each), not interactive.
+- Main CTA: full width, 54 dp high, followed by a reassurance line.
+- Quick actions: two equal-width cards, 20 dp radius, 16 dp padding, tinted icon tiles.
+- "Lagi hits minggu ini": horizontal carousel of five `TemplateThumbnail` previews.
+- "Cara kerjanya": three-step row (Jepret → Pilih gaya → Simpan).
 
 **States:** default; start action tapped; tips sheet open; about dialog open.
 
-**Interactions:** `Mulai Jepret` opens Camera. `Lihat template` opens template gallery in browse-only mode. Tips opens a bottom sheet. About opens app information.
+**Interactions:** `Mulai Jepret` opens Camera. `Lihat template` / `Lihat semua` opens template gallery in browse-only mode. Tips opens a bottom sheet. About opens app information.
 
 **Accessibility:** all icon-only buttons have tooltips/semantic labels; do not rely on color alone to communicate an action.
 
@@ -129,29 +142,36 @@ System sans-serif (`Roboto` fallback on Android; system fallback on iOS). The ap
 
 **Purpose:** select a layout and visual style after capture, or browse template examples from Home.
 
-- Page padding: 16 dp.
-- Heading: 26 dp bold; supporting copy 14 dp muted.
-- Grid: two columns, 14 dp horizontal and 16 dp vertical gap, 0.64 card aspect ratio.
+- Page padding: 20 dp.
+- Heading: 24 dp bold; supporting copy 14 dp muted; `16 desain` count pill on the trailing edge.
+- Collection filter chips (sticky row): Semua / Modern / Floral / Batik / Fun, pill-shaped `ChoiceChip`s.
+- Grid: two columns, 14 dp horizontal and 16 dp vertical gap, 0.62 card aspect ratio.
 - Card radius: 20 dp; padding 10 dp.
-- Preview strip: larger thumbnail with 14 dp radius, soft drop shadow, and floral/batik motif background; selected state uses 2 dp coral border.
-- Template title: 14 dp bold; subtitle 11–12 dp muted.
+- Preview strip: larger thumbnail with 14 dp radius, gradient background, soft drop shadow, and floral/batik motif background; selected state uses 2 dp coral border. Badge chips (`HITS`, `BARU`, `FAVORIT`) float at the top-right of the preview.
+- Template title: 14 dp bold; subtitle 11–12 dp muted with a photo-count icon.
 
-**States:** browse-only (no photos); photo session ready; selected template; empty/error if template manifest fails.
+**States:** browse-only (no photos); photo session ready; selected template; filtered collection; empty/error if template manifest fails.
 
-**Interactions:** tapping a template with a photo session opens Editor. Browsing from Home without photos displays a friendly message that a session is needed before applying a template.
+**Interactions:** tapping a template with a photo session opens Editor. Browsing from Home without photos displays a friendly message that a session is needed before applying a template. Filter chips re-scope the grid without leaving the screen.
 
-**Template categories:** modern strips (dark, monochrome, gradient, warm, cool, receipt) plus floral and batik motif collections (blossom, rose, tropical, kawung, parang, mega mendung). Expand by adding data-driven definitions and a `TemplatePattern` value rather than copying screen widgets.
+**Template collections:** 16 data-driven designs in four collections —
+- Modern: Jakarta Neon, Mono Studio, Bandung Pastel, Bali Sunset, Laut Biru, Struk Kopi.
+- Floral: Blossom Cream, Rosé Garden, Tropical Bloom.
+- Batik/heritage: Batik Kawung, Batik Parang, Mega Mendung, Wayang Klasik, Tenun Nusantara.
+- Fun: Kafe Kita, Pasar Senja.
+
+Expand by adding data-driven definitions (`PhotoTemplate`) and a `TemplatePattern` / `FrameShape` value rather than copying screen widgets. Every template carries `background`+`backgroundEnd` (gradient), `frame`, `accent`, `accentSoft`, `header`, `tagline`, `footerNote`, `badge` and `frameShape`.
 
 ### Screen 4 — Editor
 
 **Purpose:** preview the composition and change the template before final export.
 
-- Page padding: 16 dp.
-- Heading: 26 dp bold; subtitle 14 dp muted.
-- Preview panel: 430 dp target height in prototype, 18 dp padding, radius 24 dp; use `Expanded`/available-height constraints for smaller devices before release.
-- Template selector: horizontal cards, 118×168 dp, 12 dp gap, using the shared `TemplateThumbnail` preview.
-- Selected card: 2.4 dp coral border; unselected card 1 dp border.
-- Main CTA: full width, 54 dp high.
+- Page padding: 20 dp.
+- Heading: 24 dp bold; subtitle 14 dp muted with an accent dot and the active template name. Photo count pill in the app bar.
+- Preview panel: white surface, 12 dp padding, 28 dp radius, `soft` shadow; use `Expanded`/available-height constraints for smaller devices.
+- Template selector: horizontal cards, 112×158 dp, 10 dp gap, using the shared `TemplateThumbnail` preview.
+- Selected card: animated 2 dp coral ring plus coral label; unselected label is `inkSoft`.
+- Main CTA: full width, 54 dp high, `Lihat hasil akhir`.
 
 **States:** rendering; preview ready; rendering error; selected template; navigating to final preview.
 
@@ -163,9 +183,9 @@ System sans-serif (`Roboto` fallback on Android; system fallback on iOS). The ap
 
 **Purpose:** confirm, save, and share the final image.
 
-- Page padding: 20 dp horizontal, 8 dp top, 24 dp bottom.
-- Heading: 32 dp bold.
-- Preview panel: 470 dp target height, 18 dp padding, radius 26 dp; use responsive constraints on short screens.
+- Page padding: 20 dp horizontal, 4 dp top, 20 dp bottom.
+- Heading row: 28 dp bold with a green `Selesai` status pill.
+- Preview panel: 18 dp radius image with `lifted` shadow, wrapped in a white 24 dp radius card; responsive to short screens.
 - Save CTA: full width, 54 dp high.
 - Share CTA: full width, 52 dp high, outlined.
 - Return-home text action: 48 dp minimum hit target.
@@ -173,6 +193,16 @@ System sans-serif (`Roboto` fallback on Android; system fallback on iOS). The ap
 **States:** ready; saving; saved; save permission denied; storage failure; share sheet open; share failure.
 
 **Interactions:** Save writes the composed image to the device gallery in a `JepretYuk` album where supported. Share opens the native share sheet with the final image. Success feedback appears only after the platform plugin confirms success.
+
+## 4a. Composition rendering
+
+The exported strip mirrors the on-screen thumbnail so what users preview is what they get:
+
+- Background: vertical gradient from `background` to `backgroundEnd`.
+- Motif: painted with `accent` + `accentSoft` (floral, tropical, kawung, parang, mega mendung, wayang gunungan curl, tenun diamond, polkadot, terrazzo).
+- Header: centered uppercase title on a soft background plate (motif templates only), with an italic-style tagline beneath it.
+- Photo slots: rounded corners per `FrameShape` (rounded/sharp/polaroid/arch) applied via a luminance mask, framed by a `frame`-colored plate.
+- Footer: accent rule, `JEPRETYUK` (or the event name), then `footerNote`.
 
 ## 5. Navigation map
 

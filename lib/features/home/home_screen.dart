@@ -97,71 +97,83 @@ class _BrandHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 50,
-          height: 50,
-          decoration: BoxDecoration(
-            gradient: JepretYukColors.sunsetGradient,
-            borderRadius: BorderRadius.circular(17),
-            boxShadow: JepretYukShadows.soft,
-          ),
-          child: const Icon(
-            Icons.camera_alt_rounded,
-            color: Colors.white,
-            size: 26,
-          ),
-        ),
-        const SizedBox(width: JepretYukSpacing.sm),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'JepretYuk',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontSize: 23,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.4,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Drop the promo pill on very narrow widths so the wordmark stays whole.
+        final showPromo = constraints.maxWidth >= 360;
+        return Row(
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                gradient: JepretYukColors.sunsetGradient,
+                borderRadius: BorderRadius.circular(17),
+                boxShadow: JepretYukShadows.soft,
+              ),
+              child: const Icon(
+                Icons.camera_alt_rounded,
+                color: Colors.white,
+                size: 26,
+              ),
+            ),
+            const SizedBox(width: JepretYukSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'JepretYuk',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontSize: 23,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.4,
+                    ),
+                  ),
+                  Text(
+                    'Photo booth kecil untuk momen besar',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            if (showPromo)
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: JepretYukColors.surface,
+                  borderRadius: BorderRadius.circular(JepretYukRadii.pill),
+                  border: Border.all(color: JepretYukColors.border),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.auto_awesome,
+                      size: 13,
+                      color: JepretYukColors.marigold,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Gratis',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: JepretYukColors.inkSoft,
+                        letterSpacing: 0.2,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              Text(
-                'Photo booth kecil untuk momen besar',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: JepretYukColors.surface,
-            borderRadius: BorderRadius.circular(JepretYukRadii.pill),
-            border: Border.all(color: JepretYukColors.border),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.auto_awesome,
-                size: 13,
-                color: JepretYukColors.marigold,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                'Gratis',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: JepretYukColors.inkSoft,
-                  letterSpacing: 0.2,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 }
@@ -207,27 +219,32 @@ class _HeroPanel extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.78),
-                        borderRadius: BorderRadius.circular(
-                          JepretYukRadii.pill,
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
                         ),
-                      ),
-                      child: Text(
-                        'MOMENMU, GAYA KAMU',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: JepretYukColors.primaryPressed,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.9,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.78),
+                          borderRadius: BorderRadius.circular(
+                            JepretYukRadii.pill,
+                          ),
+                        ),
+                        child: Text(
+                          'MOMENMU, GAYA KAMU',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: JepretYukColors.primaryPressed,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.9,
+                              ),
                         ),
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: JepretYukSpacing.xs),
                     const _SparkleRow(),
                   ],
                 ),
@@ -261,10 +278,14 @@ class _HeroPanel extends StatelessWidget {
                       color: JepretYukColors.inkSoft,
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      'Tanpa daftar • hasil langsung tersimpan',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: JepretYukColors.inkSoft,
+                    Flexible(
+                      child: Text(
+                        'Tanpa daftar • hasil langsung tersimpan',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: JepretYukColors.inkSoft,
+                        ),
                       ),
                     ),
                   ],
